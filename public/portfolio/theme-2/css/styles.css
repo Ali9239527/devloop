@@ -1,0 +1,46 @@
+<style>
+    /* Custom utility classes to supplement Tailwind */
+    .container {
+        max-width: 1200px;
+    }
+
+    /* Social Icons (Refined for Tailwind) */
+    .social-icon {
+        @apply w-10 h-10 rounded-full flex items-center justify-center text-indigo-600 dark:text-teal-400 bg-indigo-500/10 dark:bg-teal-500/10 transition duration-300 hover:bg-indigo-600 dark:hover:bg-teal-500 hover:shadow-lg;
+    }
+
+    /* Timeline Styles (Refined for Tailwind) */
+    .timeline-vertical::before {
+        content: '';
+        position: absolute;
+        left: 11px; /* Adjust based on badge size */
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(to bottom, theme('colors.indigo.600'), theme('colors.indigo.200'));
+        @apply dark:bg-gradient-to-b dark:from-teal-500 dark:to-teal-900;
+    }
+    
+    @media (min-width: 768px) {
+        .timeline-vertical::before {
+            left: 15px; /* Adjust for larger screen badge size */
+        }
+    }
+
+    /* Floating Action Button (FAB) Item Styles */
+    .fab-item {
+        @apply w-10 h-10 rounded-full flex items-center justify-center transition duration-300 bg-gray-100 dark:bg-gray-700 hover:bg-indigo-600 dark:hover:bg-teal-500 shadow-md;
+    }
+    
+    /* Animation classes are preserved for AOS or a similar library */
+    .animate-on-scroll {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.6s ease-out;
+    }
+
+    .animate-on-scroll.animated {
+        opacity: 1;
+        transform: translateY(0);
+    }
+</style>
