@@ -11,6 +11,11 @@
                         <h1 class="display-4 fw-bold mb-3 animate__animated animate__fadeInDown">
                             Welcome, <span class="text-gradient">{{ auth()->user()->name }}</span>
                         </h1>
+                        <!-- <div class="mb-4">
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                                <i class="fas fa-user-edit me-2"></i>Edit Profile
+                            </button>
+                        </div> -->
                         
                         <div class="user-title mb-4 animate__animated animate__fadeInDown animate__delay-1s">
                             <span class="badge bg-primary-light text-dark fs-5 fw-normal">
@@ -74,6 +79,34 @@
         </div>
     </section>
 
+    <div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editProfileLabel">Edit Profile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form method="POST" action="{{ route('user.profile.update') }}">
+                    @csrf
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text" name="name" class="form-control" value="{{ auth()->user()->name }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" name="password" class="form-control" placeholder="Leave blank to keep current">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <style>
         /* Custom Variables */
         :root {
@@ -88,7 +121,7 @@
         /* Dashboard Section */
         .dashboard-section {
             background: linear-gradient(135deg, #f9fafb 0%, #f1f5f9 100%);
-            padding: 100px 0;
+            /* padding: 100px 0; */
         }
 
         .text-gradient {

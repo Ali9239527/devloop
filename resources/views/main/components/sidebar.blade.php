@@ -76,6 +76,13 @@
                             <span>Messages</span>
                         </a>
                     </li>
+
+                    <li class="sidebar-item {{ request()->routeIs('dashboard.logout') ? 'active' : '' }}">
+                        <a href="{{ route('dashboard.logout') }}" class='sidebar-link text-danger'>
+                            <i data-feather="log-out" width="20" class="text-danger"></i>
+                            <span class="text-danger">Logout</span>
+                        </a>
+                    </li>
                     {{--  <li class="sidebar-item  has-sub">
                         <a href="#" class='sidebar-link'>
                             <i data-feather="triangle" width="20"></i>

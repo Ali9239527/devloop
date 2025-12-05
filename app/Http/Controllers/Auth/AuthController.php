@@ -81,4 +81,21 @@ class AuthController extends Controller
         Auth::logout();
         return redirect()->route('dashboard.loginPage');
     }
+
+    public function updateProfile(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'password' => 'nullable|min:6',
+        ]);
+
+        $user = auth()->user();
+        $user->name = $request->name;
+        if ($request->filled('password')) {
+            $user->password = $request->password;
+        }
+        $user->save();
+
+        return redirect()->route('user.dashboard')->with('success', 'Profile updated successfully.');
+    }
 }

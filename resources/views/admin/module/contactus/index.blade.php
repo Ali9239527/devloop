@@ -34,7 +34,7 @@
                                 <span class="badge bg-light text-dark d-none d-md-inline">
                                     {{ $message->created_at->format('M d, Y') }}
                                 </span>
-                                <button class="btn btn-sm btn-light rounded-circle toggle-message">
+                                <button type="button" class="btn btn-sm btn-light rounded-circle toggle-message">
                                     <i class="fas fa-chevron-down text-dark"></i>
                                 </button>
                             </div>

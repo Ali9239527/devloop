@@ -13,6 +13,17 @@
             </div>
         </div>
 
+        <form id="bulkDeleteForm" action="{{ route('user.message.bulkDestroy') }}" method="POST">
+            @csrf
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="selectAll">
+                    <label class="form-check-label" for="selectAll">Select All</label>
+                </div>
+                <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Delete selected messages?');">
+                    <i class="fas fa-trash me-2"></i>Delete Selected
+                </button>
+            </div>
         <!-- Messages Grid -->
         <div class="row g-3 g-md-4">
             @forelse ($data as $message)
@@ -34,7 +45,7 @@
                                 <span class="badge bg-light text-dark d-none d-md-inline">
                                     {{ $message->created_at->format('M d, Y') }}
                                 </span>
-                                <button class="btn btn-sm btn-light rounded-circle toggle-message">
+                                <button type="button" class="btn btn-sm btn-light rounded-circle toggle-message">
                                     <i class="fas fa-chevron-down text-dark"></i>
                                 </button>
                             </div>
@@ -43,7 +54,12 @@
                         <!-- Collapsible Message Content -->
                         <div class="message-detail collapse" data-message-id="{{ $message->id }}">
                             <div class="card-body pt-0 pb-3 pb-md-4 px-3 px-md-4">
-                                <div class="border-top pt-3 pt-md-4 mb-3 mb-md-4"></div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="border-top pt-3 pt-md-4 mb-3 mb-md-4"></div>
+                                    <div class="form-check ms-3">
+                                        <input class="form-check-input message-check" type="checkbox" name="ids[]" value="{{ $message->id }}">
+                                    </div>
+                                </div>
 
                                 <!-- Message Content -->
                                 <div class="message-content bg-light rounded-3 p-3 p-md-4 mb-3 mb-md-4">
@@ -57,19 +73,14 @@
                                     </div>
 
                                     <!-- Actions -->
-                                    {{-- <div class="d-flex gap-2 mt-2 mt-md-0">
+                                    <div class="d-flex gap-2 mt-2 mt-md-0">
                                         <a href="mailto:{{ $message->email }}" class="btn btn-primary px-3 px-md-4 btn-sm">
-                                            <i class="fas fa-reply me-1 me-md-2"></i> Reply
+                                            <i class="fas fa-reply me-1 me-md-2"></i>Reply
                                         </a>
-                                        <form action="{{ route('user.message.destroy', $message->id) }}" method="POST">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-outline-danger btn-sm"
-                                                onclick="return confirm('Are you sure you want to delete this message?');">
-                                                <i class="fas fa-trash-alt me-1 me-md-2"></i> Delete
-                                            </button>
-                                        </form>
-                                    </div> --}}
+                                        <button type="submit" form="deleteForm-{{ $message->id }}" class="btn btn-outline-danger btn-sm" onclick="return confirm('Delete this message?');">
+                                            <i class="fas fa-trash-alt me-1 me-md-2"></i>Delete
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -88,6 +99,14 @@
                 </div>
             @endforelse
         </div>
+        </form>
+
+        @foreach ($data as $message)
+            <form id="deleteForm-{{ $message->id }}" action="{{ route('user.message.destroy', $message->id) }}" method="POST" style="display:none;">
+                @csrf
+                @method('DELETE')
+            </form>
+        @endforeach
 
         <!-- Pagination -->
         @if ($data->hasPages())
@@ -252,6 +271,14 @@
                     });
                 });
             });
+
+            const selectAll = document.getElementById('selectAll');
+            const checks = document.querySelectorAll('.message-check');
+            if (selectAll) {
+                selectAll.addEventListener('change', function() {
+                    checks.forEach(c => c.checked = selectAll.checked);
+                });
+            }
         });
     </script>
 @endsection

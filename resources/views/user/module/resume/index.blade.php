@@ -1,561 +1,456 @@
 @extends('main.layout.main')
 
 @section('content')
-    <div class="resume-wrapper  mb-4 pb-4">
+    <div class="modern-resume-wrapper">
         @if ($data)
-            <!-- Modern Resume Card -->
-            <div class="resume-card">
-                <!-- Header with Profile -->
-                <div class="resume-header">
-                    <div class="profile-container">
-                        <div class="profile-image-wrapper">
-                            <img src="{{ asset($data->image ?? 'images/default-profile.png') }}" alt="Profile"
-                                class="profile-image">
-                            <div class="status-indicator"></div>
+            <!-- Modern Minimal Resume -->
+            <div class="modern-resume">
+                <!-- Profile Header -->
+                <div class="profile-card">
+                    <div class="profile-image-container">
+                        <div class="image-wrapper">
+                            <img src="{{ asset($data->image ?? 'images/default-profile.png') }}" 
+                                 alt="{{ $data->user->name ?? 'Profile' }}"
+                                 class="profile-avatar">
+                            <div class="online-indicator"></div>
                         </div>
-                        <div class="profile-text">
-                            <h1>{{ $data->user->name ?? 'Your Name' }}</h1>
-                            <div class="title-badge">{{ $data->designation ?? 'Professional Title' }}</div>
-                            <div class="contact-links">
-                                @if ($data->email)
-                                    <a href="mailto:{{ $data->email }}" class="contact-link">
-                                        <i class="fas fa-envelope"></i>
-                                        <span>{{ $data->email }}</span>
-                                    </a>
-                                @endif
-                                @if ($data->phone1)
-                                    <a href="tel:{{ $data->phone1 }}" class="contact-link">
-                                        <i class="fas fa-phone-alt"></i>
-                                        <span>{{ $data->phone1 }}</span>
-                                    </a>
-                                @endif
-                            </div>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <h1 class="profile-name">{{ $data->user->name ?? 'Your Name' }}</h1>
+                        <p class="profile-title">{{ $data->designation ?? 'Professional Title' }}</p>
+                        
+                        <!-- Minimal Contact Info -->
+                        <div class="contact-minimal">
+                            @if ($data->email)
+                                <a href="mailto:{{ $data->email }}" class="contact-item">
+                                    <span class="contact-icon">✉️</span>
+                                    <span class="contact-text">{{ $data->email }}</span>
+                                </a>
+                            @endif
+                            
+                            @if ($data->phone1)
+                                <a href="tel:{{ $data->phone1 }}" class="contact-item">
+                                    <span class="contact-icon">📱</span>
+                                    <span class="contact-text">{{ $data->phone1 }}</span>
+                                </a>
+                            @endif
                         </div>
                     </div>
                 </div>
 
-                <!-- Resume Content Grid -->
-                <div class="resume-grid">
-                    <!-- Left Column -->
-                    <div class="resume-column">
-                        @if (count($data->skills) > 0)
-                            <section class="resume-section">
-                                <div class="section-header">
-                                    <i class="fas fa-code section-icon"></i>
-                                    <h2>Skills</h2>
-                                </div>
-                                <div class="skills-container">
-                                    @foreach ($data->skills as $skill)
-                                        <div class="skill-meter">
-                                            <div class="skill-info">
-                                                <span>{{ $skill->name }}</span>
-                                                <span>{{ $skill->rating * 20 }}%</span>
-                                            </div>
-                                            <div class="progress-bar">
-                                                <div class="progress-fill" style="width: {{ $skill->rating * 20 }}%"></div>
-                                            </div>
-                                        </div>
-                                    @endforeach
-                                </div>
-                            </section>
-                        @endif
-                        @if (count($data->languages) > 0)
-                            <section class="resume-section">
-                                <div class="section-header">
-                                    <i class="fas fa-language section-icon"></i>
-                                    <h2>Languages</h2>
-                                </div>
-                                <div class="languages-grid">
-                                    @foreach ($data->languages as $language)
-                                        <div class="language-item">
-                                            <span>{{ $language->name }}</span>
-
-                                        </div>
-                                    @endforeach
-                                </div>
-                            </section>
-                        @endif
-                    </div>
-
-                    <!-- Right Column -->
-                    <div class="resume-column">
-                        @if (count($data->experiences) > 0)
-                            <section class="resume-section">
-                                <div class="section-header">
-                                    <i class="fas fa-briefcase section-icon"></i>
-                                    <h2>Experience</h2>
-                                </div>
-                                <div class="timeline">
-                                    @foreach ($data->experiences as $exp)
-                                        <div class="timeline-item">
-                                            <div class="timeline-marker"></div>
-                                            <div class="timeline-content">
-                                                <h3>{{ $exp->title }}</h3>
-                                                <div class="company-info">
-                                                    <span class="company-name">{{ $exp->company }}</span>
-                                                    <span class="duration">{{ $exp->start_date }} -
-                                                        {{ ($exp->present ?? false) ? 'Present' : ($exp->end_date ?? '') }}</span>
-                                                </div>
-                                                @if ($exp->description)
-                                                    <p class="job-description">{{ $exp->description }}</p>
-                                                @endif
-                                            </div>
-                                        </div>
-                                    @endforeach
-                                </div>
-                            </section>
-                        @endif
-
-                        @if (count($data->educations) > 0)
-                            <section class="resume-section">
-                                <div class="section-header">
-                                    <i class="fas fa-graduation-cap section-icon"></i>
-                                    <h2>Education</h2>
-                                </div>
-                                <div class="timeline">
-                                    @foreach ($data->educations as $edu)
-                                        <div class="timeline-item">
-                                            <div class="timeline-marker"></div>
-                                            <div class="timeline-content">
-                                                <h3>{{ $edu->name }}</h3>
-                                                <div class="education-info">
-                                                    <span class="institution">{{ $edu->school }}</span>
-                                                    <span class="duration">{{ $edu->starting_date }} -
-                                                        {{ $edu->ending_date ?? 'Present' }}</span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    @endforeach
-                                </div>
-                            </section>
-                        @endif
-                    </div>
+                <!-- Quick Stats (Optional) -->
+                <div class="stats-grid">
+                    @if (count($data->skills) > 0)
+                        <div class="stat-card">
+                            <div class="stat-number">{{ count($data->skills) }}</div>
+                            <div class="stat-label">Skills</div>
+                        </div>
+                    @endif
+                    
+                    @if (count($data->experiences) > 0)
+                        <div class="stat-card">
+                            <div class="stat-number">{{ count($data->experiences) }}</div>
+                            <div class="stat-label">Experiences</div>
+                        </div>
+                    @endif
+                    
+                    @if (count($data->educations) > 0)
+                        <div class="stat-card">
+                            <div class="stat-number">{{ count($data->educations) }}</div>
+                            <div class="stat-label">Education</div>
+                        </div>
+                    @endif
+                    
+                    @if (count($data->languages) > 0)
+                        <div class="stat-card">
+                            <div class="stat-number">{{ count($data->languages) }}</div>
+                            <div class="stat-label">Languages</div>
+                        </div>
+                    @endif
                 </div>
 
-                <!-- Footer with Edit Button -->
-                <div class="resume-footer">
-                    <a href="{{ route('user.resume.edit', $data->id) }}" class="edit-button">
-                        <i class="fas fa-edit"></i> Edit Resume
+                <!-- Edit Button -->
+                <div class="action-section">
+                    <a href="{{ route('user.resume.edit', $data->id) }}" class="modern-edit-btn">
+                        <span class="btn-icon">✏️</span>
+                        Edit Profile
                     </a>
                 </div>
             </div>
         @else
             <!-- Empty State -->
-            <div class="empty-resume">
-                <div class="empty-content">
-                    <div class="empty-icon">
-                        <i class="fas fa-file-alt"></i>
+            <div class="empty-state-modern">
+                <div class="empty-illustration">
+                    <div class="illustration-circle">
+                        <span class="illustration-icon">📄</span>
                     </div>
-                    <h2>No Resume Found</h2>
-                    <p>Create your professional resume to showcase your skills and experience</p>
-                    <a href="{{ route('user.resume.create') }}" class="create-button">
-                        <i class="fas fa-plus"></i> Create Resume
-                    </a>
                 </div>
+                <h2 class="empty-title">No Resume Found</h2>
+                <p class="empty-description">Create your professional profile to showcase your expertise</p>
+                <a href="{{ route('user.resume.create') }}" class="modern-create-btn">
+                    <span class="btn-icon">+</span>
+                    Create Resume
+                </a>
             </div>
         @endif
     </div>
 
     <style>
-        /* Base Styles */
+        /* Modern Minimal Styles */
         :root {
             --primary: #00dbac;
-            --primary-light: #a5b4fc;
-            --dark: #2d3748;
-            --gray: #718096;
-            --light-gray: #e2e8f0;
-            --lighter-gray: #f7fafc;
+            --primary-light: rgba(0, 219, 172, 0.1);
+            --dark: #1a1a1a;
+            --gray: #666;
+            --light-gray: #f5f5f5;
             --white: #ffffff;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
         }
 
-        .resume-wrapper {
-            max-width: 1000px;
+        .modern-resume-wrapper {
+            max-width: 800px;
             margin: 2rem auto;
             padding: 0 1rem;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
         }
 
-        /* Resume Card */
-        .resume-card {
+        /* Modern Resume Card */
+        .modern-resume {
             background: var(--white);
-            border-radius: 18px;
-            border: 1px solid var(--light-gray);
-            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
-            overflow: hidden;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            padding: 3rem;
+            margin-bottom: 2rem;
         }
 
-        /* Header Section */
-        .resume-header {
-            background: linear-gradient(135deg, var(--primary), #02d4a7);
-            padding: 2.75rem;
-            color: var(--white);
-        }
-
-        .profile-container {
+        /* Profile Card */
+        .profile-card {
             display: flex;
             align-items: center;
-            gap: 2rem;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
         }
 
-        .profile-image-wrapper {
+        .profile-image-container {
+            flex-shrink: 0;
+        }
+
+        .image-wrapper {
             position: relative;
-            width: 120px;
-            height: 120px;
+            width: 140px;
+            height: 140px;
         }
 
-        .profile-image {
+        .profile-avatar {
             width: 100%;
             height: 100%;
             border-radius: 50%;
             object-fit: cover;
-            border: 4px solid rgba(255, 255, 255, 0.2);
+            border: 6px solid var(--white);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s ease;
         }
 
-        .status-indicator {
+        .profile-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .online-indicator {
             position: absolute;
-            bottom: 8px;
-            right: 8px;
-            width: 16px;
-            height: 16px;
-            background: #4ade80;
-            border: 2px solid var(--white);
+            bottom: 10px;
+            right: 10px;
+            width: 20px;
+            height: 20px;
+            background: #00d924;
+            border: 3px solid var(--white);
             border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0, 217, 36, 0.3);
         }
 
-        .profile-text h1 {
-            margin: 0;
-            font-size: 2rem;
-            font-weight: 700;
-            line-height: 1.2;
+        .profile-info {
+            flex-grow: 1;
         }
 
-        .title-badge {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.15);
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            margin: 0.5rem 0;
-            font-size: 0.9rem;
-            font-weight: 500;
+        .profile-name {
+            margin: 0 0 0.5rem 0;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--dark) 0%, #333 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
         }
 
-        .contact-links {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-
-        .contact-link {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            color: var(--white);
-            text-decoration: none;
-            opacity: 0.9;
-            transition: opacity 0.2s;
-        }
-
-        .contact-link:hover {
-            opacity: 1;
-        }
-
-        .contact-link i {
-            font-size: 1rem;
-        }
-
-        /* Resume Grid Layout */
-        .resume-grid {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 2.25rem;
-            padding: 2.75rem;
-        }
-
-        @media (max-width: 768px) {
-            .resume-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .profile-container {
-                flex-direction: column;
-                text-align: center;
-            }
-        }
-
-        /* Section Styles */
-        .resume-section {
-            margin-bottom: 2.5rem;
-        }
-
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .section-header h2 {
-            margin: 0;
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--dark);
-        }
-
-        .section-icon {
+        .profile-title {
+            margin: 0 0 1.5rem 0;
+            font-size: 1.2rem;
             color: var(--primary);
-            font-size: 1.1rem;
-            background: rgba(0, 219, 172, 0.12);
-            width: 38px;
-            height: 38px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
-        /* Skills Section */
-        .skills-container {
+        /* Contact Minimal */
+        .contact-minimal {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
-        }
-
-        .skill-meter {
-            margin-bottom: 1rem;
-        }
-
-        .skill-info {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
-        }
-
-        .progress-bar {
-            height: 6px;
-            background: var(--light-gray);
-            border-radius: 3px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: var(--primary);
-            border-radius: 3px;
-            transition: width 1s ease-in-out;
-        }
-
-        /* Languages Section */
-        .languages-grid {
-            display: grid;
-            gap: 1rem;
-        }
-
-        .language-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .proficiency-dots {
-            display: flex;
-            gap: 6px;
-        }
-
-        .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--light-gray);
-        }
-
-        .dot.active {
-            background: var(--primary);
-        }
-
-        /* Timeline Styles */
-        .timeline {
-            position: relative;
-            padding-left: 24px;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 7px;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: var(--light-gray);
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: 1.75rem;
-        }
-
-        .timeline-marker {
-            position: absolute;
-            left: -24px;
-            top: 6px;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: var(--white);
-            border: 3px solid var(--primary);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
-            z-index: 1;
-        }
-
-        .timeline-content h3 {
-            margin: 0 0 0.25rem 0;
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--dark);
-        }
-
-        .company-info,
-        .education-info {
-            display: flex;
-            flex-wrap: wrap;
             gap: 0.75rem;
-            margin-bottom: 0.5rem;
-            font-size: 0.9rem;
         }
 
-        .company-name {
-            font-weight: 700;
-            color: var(--gray);
-        }
-
-        .institution {
-            font-weight: 500;
-            color: var(--gray);
-        }
-
-        .duration {
-            color: var(--gray);
-            opacity: 0.8;
-        }
-
-        .job-description {
-            margin: 0.5rem 0 0 0;
-            color: var(--gray);
-            font-size: 0.9rem;
-            line-height: 1.5;
-        }
-
-        /* Footer */
-        .resume-footer {
-            padding: 1.75rem 2.75rem;
-            border-top: 1px solid var(--light-gray);
-            text-align: center;
-        }
-
-        .edit-button {
+        .contact-item {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.85rem 1.6rem;
-            background: var(--primary);
-            color: var(--white);
-            border-radius: 10px;
+            gap: 0.75rem;
             text-decoration: none;
-            font-weight: 600;
-            transition: all 0.2s;
+            padding: 0.75rem 1rem;
+            background: var(--light-gray);
+            border-radius: var(--radius-sm);
+            transition: all 0.2s ease;
+            width: fit-content;
         }
 
-        .edit-button:hover {
-            background: #5a52e0;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(108, 99, 255, 0.2);
+        .contact-item:hover {
+            background: var(--primary-light);
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            font-size: 1.1rem;
+        }
+
+        .contact-text {
+            color: var(--dark);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--light-gray);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .stat-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Action Section */
+        .action-section {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 2px solid var(--light-gray);
+        }
+
+        /* Buttons */
+        .modern-edit-btn,
+        .modern-create-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 219, 172, 0.3);
+        }
+
+        .modern-edit-btn:hover,
+        .modern-create-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 219, 172, 0.4);
+            background: #00c9a0;
+        }
+
+        .btn-icon {
+            font-size: 1.2rem;
         }
 
         /* Empty State */
-        .empty-resume {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 60vh;
-        }
-
-        .empty-content {
+        .empty-state-modern {
             text-align: center;
-            max-width: 400px;
+            padding: 5rem 2rem;
         }
 
-        .empty-icon {
-            font-size: 3rem;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
+        .empty-illustration {
+            margin-bottom: 2rem;
         }
 
-        .empty-icon i {
-            background: rgba(108, 99, 255, 0.1);
-            width: 80px;
-            height: 80px;
+        .illustration-circle {
+            width: 120px;
+            height: 120px;
+            background: var(--primary-light);
             border-radius: 50%;
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            margin: 0 auto;
         }
 
-        .empty-content h2 {
+        .illustration-icon {
+            font-size: 3rem;
+        }
+
+        .empty-title {
+            font-size: 1.8rem;
             color: var(--dark);
             margin-bottom: 0.75rem;
-            font-size: 1.5rem;
+            font-weight: 700;
         }
 
-        .empty-content p {
+        .empty-description {
             color: var(--gray);
-            margin-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
             line-height: 1.5;
         }
 
-        .create-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.75rem 1.5rem;
-            background: var(--primary);
-            color: var(--white);
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.2s;
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .modern-resume {
+                padding: 2rem;
+            }
+            
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+            
+            .profile-name {
+                font-size: 2rem;
+            }
+            
+            .contact-item {
+                margin: 0 auto;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
-        .create-button:hover {
-            background: #5a52e0;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(108, 99, 255, 0.2);
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .image-wrapper {
+                width: 120px;
+                height: 120px;
+            }
         }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-card,
+        .stats-grid,
+        .action-section {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
     </style>
 
     <script>
-        // Animate progress bars when they come into view
+        // Simple hover animations
         document.addEventListener('DOMContentLoaded', function() {
-            const progressBars = document.querySelectorAll('.progress-fill');
-
-            const animateOnScroll = function() {
-                progressBars.forEach(bar => {
-                    const barPosition = bar.getBoundingClientRect().top;
-                    const windowHeight = window.innerHeight;
-
-                    if (barPosition < windowHeight - 100) {
-                        const width = bar.parentElement.previousElementSibling.lastElementChild
-                            .textContent;
-                        bar.style.width = width;
-                    }
+            // Add ripple effect to buttons
+            const buttons = document.querySelectorAll('.modern-edit-btn, .modern-create-btn');
+            
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.cssText = `
+                        position: absolute;
+                        border-radius: 50%;
+                        background: rgba(255, 255, 255, 0.6);
+                        transform: scale(0);
+                        animation: ripple 0.6s linear;
+                        width: ${size}px;
+                        height: ${size}px;
+                        top: ${y}px;
+                        left: ${x}px;
+                        pointer-events: none;
+                    `;
+                    
+                    this.style.position = 'relative';
+                    this.style.overflow = 'hidden';
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => ripple.remove(), 600);
                 });
-            };
+            });
 
-            // Initial check
-            animateOnScroll();
-
-            // Check on scroll
-            window.addEventListener('scroll', animateOnScroll);
+            // Add CSS for ripple animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes ripple {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
         });
     </script>
 @endsection

@@ -10,7 +10,7 @@
             @include('user.module.resume.components-edit.nav')
 
             <!-- Tab panes -->
-            <div class="tab-content resume-form-card mt-4" id="resumeTabsContent">
+            <div class="tab-content resume-form-card mt-4" id="resumeTabsContent" style="margin-top:200px !important;">
                 <!-- Profile Tab -->
                 @include('user.module.resume.components-edit.profile')
 

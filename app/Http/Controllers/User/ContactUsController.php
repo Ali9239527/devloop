@@ -55,6 +55,15 @@ class ContactUsController extends Controller
     {
         $this->repository->delete($id);
 
-        return redirect()->route('user.contactus.index')->with('success', 'Deleted successfully.');
+        return redirect()->route('user.message.index')->with('success', 'Deleted successfully.');
+    }
+    public function bulkDestroy(Request $request)
+    {
+        $ids = $request->input('ids', []);
+        if (!empty($ids)) {
+            $this->repository->deleteMany($ids);
+            return redirect()->route('user.message.index')->with('success', 'Selected messages deleted successfully.');
+        }
+        return redirect()->route('user.message.index')->with('error', 'No messages selected.');
     }
 }

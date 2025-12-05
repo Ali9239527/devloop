@@ -44,4 +44,8 @@ class ContactUsRepository
 
         return $model->delete();
     }
+    public function deleteMany(array $ids)
+    {
+        return $this->model->where('user_id', auth()->id())->whereIn('id', $ids)->delete();
+    }
 }
